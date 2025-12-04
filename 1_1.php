@@ -7,7 +7,6 @@ if ($handle) {
     $minDial = 0;
     $maxDial = 99;
     $result = 0;
-    var_dump("Start Dial = $dial");
     while (($line = fgets($handle)) !== false) {
         $line = trim($line);
         if ($line === '') {
@@ -17,6 +16,10 @@ if ($handle) {
         preg_match('/^([LR])(\d+)/', $line, $matches);
         $direction = $matches[1] ?? null;
         $angle = isset($matches[2]) ? (int) $matches[2] : null;
+
+        if (!$direction || $angle <= 0) {
+            continue;
+        }
 
         if ($direction === 'L') {
             $dial = (($dial - $angle) % 100 + 100) % 100;
