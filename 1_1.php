@@ -30,8 +30,6 @@ if ($handle) {
         if ($dial === $minDial) {
             $result++;
         }
-        var_dump("Line = $matches[0]");
-        var_dump("Dial = $dial");
     }
 
     fclose($handle);
